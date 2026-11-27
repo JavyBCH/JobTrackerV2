@@ -1,0 +1,21 @@
+[
+  {
+    "name": "myboard",
+    "label": "My Job Board",
+    "help_url": "https://example.com/api-docs",
+    "env_keys": ["MYBOARD_API_KEY"],
+    "method": "GET",
+    "url": "https://api.example.com/jobs?q={keywords}&where={location}&page={page}",
+    "headers": { "Authorization": "Bearer {MYBOARD_API_KEY}" },
+    "results_path": "data.jobs",
+    "fields": {
+      "title": "title",
+      "company": "company.name",
+      "location": "location",
+      "url": "apply_url",
+      "snippet": "description",
+      "published": "posted_at",
+      "salary": "salary"
+    }
+  }
+]

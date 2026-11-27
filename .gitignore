@@ -1,0 +1,9 @@
+.env
+data/
+cv/*
+!cv/.gitkeep
+__pycache__/
+*.py[cod]
+.venv/
+build/
+dist/
