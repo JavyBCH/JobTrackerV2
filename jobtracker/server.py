@@ -19,6 +19,7 @@ from jobtracker.scraper import run_cv_search, run_search
 
 STATIC = Path(__file__).parent / "static"
 EXTRA_ENV = {"ADZUNA_COUNTRY"}
+MAX_BODY = 20 * 1024 * 1024
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -47,6 +48,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def _body(self) -> dict:
         length = int(self.headers.get("Content-Length") or 0)
+        if length > MAX_BODY:
+            raise ValueError("That request is too large (limit 20 MB).")
         return json.loads(self.rfile.read(length) or b"{}") if length else {}
 
     def _dispatch(self, method: str):
@@ -99,6 +102,10 @@ class Handler(BaseHTTPRequestHandler):
                     jobs.sort(key=lambda j: -len(j["match"]))  # stable: newest first within equal scores
             return {"jobs": jobs, "counts": db.counts()}
         if path == "/api/cv" and method == "GET":
+            return cv.profile()
+        if path == "/api/cv" and method == "POST":
+            body = self._body()
+            cv.save_upload(str(body.get("filename") or ""), str(body.get("data") or ""))
             return cv.profile()
         if path == "/api/jobs" and method == "POST":
             return db.add_manual(self._body())

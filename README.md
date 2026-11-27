@@ -25,7 +25,7 @@ Your browser opens at <http://127.0.0.1:8765>. Nothing else is exposed to the ne
 
 ## Use your CV
 
-Put your CV (PDF, DOCX, TXT or MD) in the **`cv/`** folder. When you open **Discover** the app:
+Add your CV in **Discover**: drag a file onto the CV box, or click it to pick one from your file explorer (PDF, DOCX, TXT or MD). You can also just copy the file into the **`cv/`** folder. The app then:
 
 1. reads it **on your computer** (PDF needs `python -m pip install pypdf`; the other formats need nothing);
 2. lists the job roles and skills it recognises, and lets you pick which roles to search;
@@ -41,6 +41,10 @@ The CV never leaves your machine and the `cv/` folder is git-ignored. Only the r
 3. Go to **Discover**, tick **Jooble**, enter keywords such as `security analyst` and a location such as `Madrid`, then press **Search**.
 
 The same flow works for Adzuna (`ADZUNA_APP_ID`, `ADZUNA_APP_KEY`, and `ADZUNA_COUNTRY` such as `us`, `gb`, `es`).
+
+## Light and dark mode
+
+Use the button at the bottom of the sidebar. The app follows your system setting until you choose one, and then remembers your choice.
 
 ## Filters
 

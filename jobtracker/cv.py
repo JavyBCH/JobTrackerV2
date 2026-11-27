@@ -6,6 +6,7 @@ chosen as search keywords are sent to the job APIs, like any search you type by 
 
 from __future__ import annotations
 
+import base64
 import re
 import zipfile
 from pathlib import Path
@@ -49,6 +50,24 @@ def find_cv() -> Path | None:
     CV_DIR.mkdir(parents=True, exist_ok=True)
     files = [p for p in CV_DIR.iterdir() if p.suffix.lower() in EXTENSIONS and not p.name.startswith(".")]
     return max(files, key=lambda p: p.stat().st_mtime) if files else None
+
+
+def save_upload(filename: str, data_b64: str) -> Path:
+    """Store an uploaded CV in cv/. Only a plain file name and a known extension are accepted."""
+    name = Path(filename.replace("\\", "/")).name.strip()
+    name = re.sub(r"[^\w .()-]", "_", name)
+    if not name or name.startswith(".") or Path(name).suffix.lower() not in EXTENSIONS:
+        raise ValueError("Please choose a PDF, DOCX, TXT or MD file.")
+    try:
+        raw = base64.b64decode(data_b64, validate=True)
+    except ValueError:
+        raise ValueError("The file could not be read.")
+    if not raw or len(raw) > 10 * 1024 * 1024:
+        raise ValueError("The file is empty or larger than 10 MB.")
+    CV_DIR.mkdir(parents=True, exist_ok=True)
+    target = CV_DIR / name
+    target.write_bytes(raw)
+    return target
 
 
 def read_text(path: Path) -> str:
